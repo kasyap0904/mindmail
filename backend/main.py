@@ -1,5 +1,6 @@
 import base64
 import html
+import os
 import re
 from typing import List
 
@@ -26,9 +27,12 @@ app = FastAPI(
     version="2.0",
 )
 
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+allowed_origins = [frontend_url, "http://localhost:5173"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -162,7 +166,7 @@ def gmail_callback(code: str, state: str):
     try:
         complete_auth(code, state)
         return RedirectResponse(
-            url="http://localhost:5173/?gmail_connected=true",
+            url=f"{os.getenv('FRONTEND_URL', 'http://localhost:5173').rstrip('/')}/?gmail_connected=true",
             status_code=303,
         )
     except Exception as e:

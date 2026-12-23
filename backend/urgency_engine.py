@@ -1,7 +1,10 @@
+import re
+
 
 def predict_urgency(subject, body):
-
-    text = (subject + " " + body).lower()
+    subject = subject or ""
+    body = body or ""
+    text = f"{subject} {body}".lower()
 
     score = 0
     reasons = []
@@ -16,7 +19,9 @@ def predict_urgency(subject, body):
         "unauthorized access",
         "emergency",
         "critical failure",
-        "server completely down"
+        "server completely down",
+        "ransomware",
+        "phishing",
     ]
 
     # High priority situations
@@ -37,7 +42,10 @@ def predict_urgency(subject, body):
         "deadline today",
         "business stopped",
         "production stopped",
-        "major issue"
+        "major issue",
+        "action required",
+        "important",
+        "suspended",
     ]
 
     # Medium priority situations
@@ -58,44 +66,11 @@ def predict_urgency(subject, body):
         "failed",
         "requesting support",
         "need assistance",
-        "follow up"
+        "follow up",
+        "reminder",
+        "invoice",
+        "update",
     ]
-
-    # Check critical indicators
-    found = [w for w in critical_words if w in text]
-
-    if found:
-        score += 50
-
-        reasons.append({
-            "reason": "Critical risk detected",
-            "points": 50,
-            "evidence": found
-        })
-
-    # Check high indicators
-    found = [w for w in high_words if w in text]
-
-    if found:
-        score += 30
-
-        reasons.append({
-            "reason": "High priority indicators",
-            "points": 30,
-            "evidence": found
-        })
-
-    # Check medium indicators
-    found = [w for w in medium_words if w in text]
-
-    if found:
-        score += 15
-
-        reasons.append({
-            "reason": "Issue or support request detected",
-            "points": 15,
-            "evidence": found
-        })
 
     # Deadline detection
     deadline_words = [
@@ -103,36 +78,86 @@ def predict_urgency(subject, body):
         "tomorrow",
         "asap",
         "within 24 hours",
-        "deadline"
+        "deadline",
+        "due soon",
+        "expires",
+        "expiring",
     ]
 
-    found = [w for w in deadline_words if w in text]
+    def find_matches(keywords, content):
+        # Uses word boundaries so short words like "asap" don't match random substrings
+        return [
+            w for w in keywords
+            if re.search(r"\b" + re.escape(w) + r"\b", content)
+        ]
 
-    if found:
-        score += 15
+    # Check critical indicators (guaranteed Critical if matched)
+    found_critical = find_matches(critical_words, text)
+    if found_critical:
+        points = 70
+        score += points
+        reasons.append({
+            "reason": "Critical risk detected",
+            "points": points,
+            "evidence": found_critical,
+        })
 
+    # Check high indicators (guaranteed High if matched)
+    found_high = find_matches(high_words, text)
+    if found_high:
+        points = min(45 + (len(found_high) - 1) * 5, 65)
+        score += points
+        reasons.append({
+            "reason": "High priority indicators",
+            "points": points,
+            "evidence": found_high,
+        })
+
+    # Check medium indicators (guaranteed Medium if matched)
+    found_medium = find_matches(medium_words, text)
+    if found_medium:
+        points = min(20 + (len(found_medium) - 1) * 5, 40)
+        score += points
+        reasons.append({
+            "reason": "Issue or support request detected",
+            "points": points,
+            "evidence": found_medium,
+        })
+
+    # Check deadline indicators
+    found_deadline = find_matches(deadline_words, text)
+    if found_deadline:
+        points = 20
+        score += points
         reasons.append({
             "reason": "Time-sensitive request",
-            "points": 15,
-            "evidence": found
+            "points": points,
+            "evidence": found_deadline,
+        })
+
+    # Bonus if urgent/important words appear directly in the subject line
+    subject_lower = subject.lower()
+    if any(w in subject_lower for w in ["urgent", "action required", "critical", "emergency", "important"]):
+        score += 10
+        reasons.append({
+            "reason": "Urgent keyword in subject line",
+            "points": 10,
+            "evidence": [subject],
         })
 
     score = min(score, 100)
 
     if score >= 70:
         level = "Critical"
-
     elif score >= 45:
         level = "High"
-
     elif score >= 20:
         level = "Medium"
-
     else:
         level = "Low"
 
     return {
         "score": score,
         "level": level,
-        "reasons": reasons
+        "reasons": reasons,
     }

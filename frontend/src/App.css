@@ -1,54 +1,31 @@
-
-/* ==============================
-   GLOBAL STYLES
-============================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #111318;
-  color: #f5f5f5;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 .app {
   min-height: 100vh;
-  width: 100%;
-  padding: 25px 20px;
+  background: #f4f7fc;
 }
 
-/* ==============================
-   NAVBAR
-============================== */
-
 .navbar {
-  max-width: 1200px;
-  margin: 0 auto;
+  background: #111827;
+  color: white;
+  padding: 18px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px 0 30px;
+  justify-content: space-between;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 23px;
-  font-weight: bold;
-  color: #ffffff;
+  font-weight: 800;
+  color: #60a5fa;
 }
 
 .status {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #a3aab8;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .dot {
@@ -56,262 +33,298 @@ body {
   height: 9px;
   border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
 }
-
-/* ==============================
-   MAIN CONTAINER
-============================== */
 
 .container {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 20px;
 }
 
-/* ==============================
-   HERO SECTION
-============================== */
-
 .hero {
+  padding: 45px 10px;
   text-align: center;
-  padding: 45px 10px 40px;
 }
 
 .eyebrow {
-  display: inline-block;
-  color: #818cf8;
-  font-size: 12px;
+  color: #2563eb;
   font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
+  letter-spacing: 2px;
+  font-size: 12px;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 5vw, 55px);
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 20px 0;
   line-height: 1.2;
-  font-weight: 750;
-  margin-bottom: 18px;
-  color: #ffffff;
 }
 
 .hero h1 span {
-  color: #818cf8;
+  display: block;
+  color: #2563eb;
 }
 
 .hero p {
-  color: #9ca3af;
-  font-size: 17px;
-  line-height: 1.6;
+  color: #64748b;
+  font-size: 16px;
 }
 
-/* ==============================
-   WORKSPACE
-============================== */
-
-.workspace {
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-/* ==============================
-   PANELS
-============================== */
-
+.gmail-section,
 .panel {
-  width: 100%;
-  padding: 28px;
-  background: #1b1e26;
-  border: 1px solid #303541;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+  margin-bottom: 25px;
 }
 
+.gmail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gmail-heading h2,
 .panel h2 {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  font-size: 22px;
-  margin-bottom: 25px;
-  color: #f9fafb;
+  font-size: 21px;
 }
 
-/* ==============================
-   EMAIL FORM
-============================== */
+.gmail-heading p {
+  color: #64748b;
+  margin-top: 10px;
+}
 
-.panel form {
+.gmail-actions {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.panel label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #cbd5e1;
-  margin-top: 8px;
-}
-
-.panel input,
-.panel textarea {
-  width: 100%;
-  padding: 14px 15px;
-  background: #11151d;
-  color: #ffffff;
-  border: 1px solid #394150;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
-  outline: none;
-  transition: border 0.2s ease;
-}
-
-.panel input:focus,
-.panel textarea:focus {
-  border-color: #818cf8;
-}
-
-.panel input::placeholder,
-.panel textarea::placeholder {
-  color: #727b8b;
-}
-
-.panel textarea {
-  min-height: 160px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-/* ==============================
-   BUTTONS
-============================== */
-
-.panel form button {
-  width: 100%;
-  min-height: 46px;
-  margin-top: 8px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+button {
   border: none;
   border-radius: 8px;
-  background: #6366f1;
-  color: white;
-  font-size: 15px;
+  padding: 12px 17px;
   font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.panel form button:hover {
-  background: #4f46e5;
-  transform: translateY(-1px);
-}
-
-.panel form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.panel form button.demo {
-  margin-top: 0;
-  background: #303746;
-  border: 1px solid #424b5d;
-}
-
-.panel form button.demo:hover {
-  background: #3d4759;
-}
-
-/* ==============================
-   ERROR MESSAGE
-============================== */
-
-.error {
-  color: #f87171;
-  background: #351c23;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-/* ==============================
-   RESULTS SECTION
-============================== */
-
-.results {
-  min-height: 300px;
-}
-
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: inline-flex;
   justify-content: center;
-  text-align: center;
-  padding: 35px 15px;
-  gap: 15px;
-  color: #9ca3af;
+  align-items: center;
+  gap: 8px;
+  transition: .2s;
 }
 
-.empty h3 {
-  color: #e5e7eb;
-  font-size: 20px;
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  opacity: .9;
 }
 
-.empty p {
-  font-size: 14px;
-  line-height: 1.6;
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-.report {
+.connect-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.fetch-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  padding: 18px;
+  border-radius: 12px;
+  background: #f1f5f9;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
-.result-card {
-  background: #11151d;
-  border: 1px solid #303846;
-  border-radius: 10px;
-  padding: 20px;
+.stat-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.stat-card strong {
+  font-size: 27px;
+}
+
+.critical-stat {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.high-stat {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.medium-stat {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+.low-stat {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.gmail-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 20px;
+}
+
+.inbox-panel,
+.email-detail {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.inbox-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.email-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  background: #f8fafc;
+  color: #172033;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.email-item.selected {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.email-item-top {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.priority-tag {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.priority-tag.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.priority-tag.high {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.priority-tag.medium {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.priority-tag.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.email-score,
+.email-sender,
+.email-snippet {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.email-snippet {
   overflow-wrap: anywhere;
 }
 
+.detail-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-header h2 {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-header p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.email-body {
+  padding: 20px 0;
+}
+
+.email-body p {
+  margin-top: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.report {
+  display: grid;
+  gap: 15px;
+}
+
+.result-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
 .result-card small {
-  display: block;
-  color: #818cf8;
-  font-size: 11px;
+  color: #2563eb;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  margin-bottom: 12px;
+  letter-spacing: 1px;
 }
 
 .result-card h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.result-card h2 {
   margin: 12px 0;
 }
 
 .result-card p {
-  color: #b6becb;
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 8px;
+  margin-top: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .urgency {
@@ -320,41 +333,127 @@ body {
   gap: 8px;
 }
 
+.urgency.critical {
+  color: #dc2626;
+}
+
+.urgency.high {
+  color: #ea580c;
+}
+
+.urgency.medium {
+  color: #ca8a04;
+}
+
+.urgency.low {
+  color: #16a34a;
+}
+
 .progress {
-  width: 100%;
-  height: 8px;
-  background: #303746;
-  border-radius: 10px;
-  overflow: hidden;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 20px;
   margin: 15px 0;
+  overflow: hidden;
 }
 
 .progress div {
   height: 100%;
-  background: #818cf8;
-  border-radius: 10px;
-}
-
-.result-card h4 {
-  margin-top: 18px;
-  color: #e5e7eb;
+  background: #2563eb;
+  border-radius: 20px;
 }
 
 .success-message {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: #15803d;
+  background: #dcfce7;
   padding: 15px;
-  border-radius: 8px;
-  background: #142c25;
-  color: #4ade80;
-  font-size: 14px;
-  line-height: 1.5;
+  border-radius: 10px;
 }
 
-/* ==============================
-   LOADING ANIMATION
-============================== */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel h2 {
+  margin-bottom: 22px;
+}
+
+.panel form {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel label {
+  margin: 15px 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.panel input,
+.panel textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 13px;
+  outline: none;
+  font-size: 14px;
+}
+
+.panel input:focus,
+.panel textarea:focus {
+  border-color: #2563eb;
+}
+
+.panel textarea {
+  resize: vertical;
+}
+
+.panel form button[type="submit"] {
+  background: #2563eb;
+  color: white;
+  margin-top: 20px;
+}
+
+.demo {
+  background: #e0e7ff;
+  color: #3730a3;
+  margin-top: 10px;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: #64748b;
+}
+
+.empty svg {
+  color: #94a3b8;
+}
+
+.empty h3 {
+  color: #334155;
+  margin: 15px 0 8px;
+}
+
+.error {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 13px;
+}
 
 .spin {
   animation: spin 1s linear infinite;
@@ -366,58 +465,36 @@ body {
   }
 }
 
-/* ==============================
-   FOOTER
-============================== */
+@media (max-width: 850px) {
+  .gmail-layout,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
 
-footer {
-  text-align: center;
-  color: #727b8b;
-  font-size: 13px;
-  padding: 35px 10px 20px;
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
+@media (max-width: 500px) {
+  .container {
+    padding: 20px 12px;
+  }
 
-@media (max-width: 600px) {
+  .gmail-section,
+  .panel {
+    padding: 16px;
+  }
 
-  .app {
-    padding: 15px;
+  .gmail-actions {
+    width: 100%;
+  }
+
+  .gmail-actions button {
+    flex: 1;
   }
 
   .navbar {
-    flex-direction: column;
-    gap: 15px;
-    padding-bottom: 15px;
-  }
-
-  .hero {
-    padding: 35px 5px;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .workspace {
-    gap: 18px;
-  }
-
-  .panel {
-    padding: 20px 15px;
-  }
-
-  .panel h2 {
-    font-size: 19px;
-  }
-
-  .panel form button {
-    width: 100%;
+    padding: 16px;
   }
 }

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: mindmail-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FRONTEND_URL
+        value: https://mindmail-web.onrender.com
+      - key: GOOGLE_REDIRECT_URI
+        value: https://mindmail-api.onrender.com/auth/gmail/callback
+      - key: GOOGLE_CLIENT_SECRETS_JSON
+        sync: false
+
+  - type: static
+    name: mindmail-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: VITE_API_URL
+        value: https://mindmail-api.onrender.com

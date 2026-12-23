@@ -3,6 +3,7 @@ services:
     name: mindmail-api
     runtime: python
     plan: free
+    region: singapore
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /
@@ -16,7 +17,7 @@ services:
       - key: GOOGLE_CLIENT_SECRETS_JSON
         sync: false
 
-  - type: static
+  - type: web
     name: mindmail-web
     runtime: static
     rootDir: frontend
